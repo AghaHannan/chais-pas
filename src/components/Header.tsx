@@ -1,8 +1,8 @@
-import { BookMarked, Compass, Route } from 'lucide-react';
+import { BookMarked, Compass, GraduationCap, Route } from 'lucide-react';
 import type { Lang } from '../types/lesson';
 import { useI18n } from '../i18n';
 
-export type Tab = 'parcours' | 'explorer' | 'carnet';
+export type Tab = 'parcours' | 'explorer' | 'carnet' | 'exam';
 
 interface Props {
   tab: Tab;
@@ -13,6 +13,7 @@ interface Props {
 export default function Header({ tab, savedCount, onLang }: Props) {
   const { t, lang } = useI18n();
   const links = [
+    { id: 'exam', label: 'A1.1', Icon: GraduationCap },
     { id: 'parcours', label: t('path'), Icon: Route },
     { id: 'explorer', label: t('explore'), Icon: Compass },
     { id: 'carnet', label: t('notebook'), Icon: BookMarked },
@@ -30,8 +31,8 @@ export default function Header({ tab, savedCount, onLang }: Props) {
         </div>
         <nav className="flex w-full justify-between gap-1 sm:order-2 sm:w-auto">
           {links.map(({ id, label, Icon }) => (
-            <a key={id} href={`#/${id}`} aria-current={tab === id ? 'page' : undefined} className={`flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-4 px-2 text-sm font-semibold sm:px-3 ${tab === id ? 'border-terra text-cobalt' : 'border-transparent text-muted hover:text-cobalt'}`}>
-              <Icon size={17} aria-hidden /> {label}
+            <a key={id} href={`#/${id}`} aria-current={tab === id ? 'page' : undefined} className={`flex min-h-[44px] flex-1 items-center justify-center gap-1 whitespace-nowrap sm:gap-1.5 border-b-4 px-2 text-sm font-semibold sm:px-3 ${tab === id ? 'border-terra text-cobalt' : 'border-transparent text-muted hover:text-cobalt'}`}>
+              <Icon size={17} className="hidden min-[420px]:block" aria-hidden /> {label}
               {id === 'carnet' && savedCount > 0 && <span className="chip">{savedCount}</span>}
             </a>
           ))}

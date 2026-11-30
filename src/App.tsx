@@ -13,6 +13,7 @@ import Curriculum from './pages/Curriculum';
 import UnitView from './pages/UnitView';
 import Explorer, { ClipView, NO_FILTERS } from './pages/Explorer';
 import Notebook from './pages/Notebook';
+import Exam from './pages/Exam';
 
 /* Hash routing needs no server rewrites, which GitHub Pages does not offer. */
 function useHashRoute() {
@@ -63,7 +64,7 @@ export default function App() {
 
   const unit = page === 'unit' ? UNITS.find((u) => u.id === param) : undefined;
   const clip = page === 'clip' ? CLIPS.find((c) => c.id === param) : undefined;
-  const tab: Tab = page === 'explorer' || page === 'clip' ? 'explorer' : page === 'carnet' ? 'carnet' : 'parcours';
+  const tab: Tab = page === 'exam' ? 'exam' : page === 'explorer' || page === 'clip' ? 'explorer' : page === 'carnet' ? 'carnet' : 'parcours';
 
   let view;
   if (unit) {
@@ -76,7 +77,8 @@ export default function App() {
         onMission={(id) => setProgress((p) => ({ ...p, missions: toggleIn(p.missions, id) }))}
       />
     );
-  } else if (clip) view = <ClipView key={clip.id} clip={clip} />;
+  } else if (tab === 'exam') view = <Exam param={param} />;
+  else if (clip) view = <ClipView key={clip.id} clip={clip} />;
   else if (tab === 'explorer') view = <Explorer filters={filters} onFilters={setFilters} />;
   else if (tab === 'carnet') view = <Notebook />;
   else view = <Curriculum progress={progress} onTest={() => setTesting(true)} />;

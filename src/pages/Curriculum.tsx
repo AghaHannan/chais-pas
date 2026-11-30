@@ -27,6 +27,14 @@ export default function Curriculum({ progress, onTest }: { progress: Progress; o
         </div>
       </section>
 
+      <a href="#/exam" className="card flex items-center gap-4 !border-terra">
+        <span className="text-3xl" aria-hidden>🎓</span>
+        <span>
+          <span className="block font-serif text-xl font-semibold text-cobalt">A1.1 exam camp</span>
+          <span className="block text-sm text-muted">Games, flashcards and a mock exam for beginners.</span>
+        </span>
+      </a>
+
       {/* A vertical route, like a line map: one stop per CEFR level. */}
       <ol className="ml-4 border-l-4 border-cobalt">
         {LEVELS.map((level) => (

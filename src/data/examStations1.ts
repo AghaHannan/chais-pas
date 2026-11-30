@@ -1,0 +1,106 @@
+import { mc, order, type } from './examTypes';
+import type { Station } from './examTypes';
+
+export const stationsPart1: Station[] = [
+  {
+    id: 'classe', emoji: '🛟', title: 'Survival phrases in class', hook: 'The sentences that rescue you when your brain freezes.', minutes: 10,
+    lessons: [
+      { heading: 'What YOU say', rows: [['Je ne comprends pas.', 'I don’t understand.'], ['J’ai compris !', 'I’ve got it!'], ['Pouvez-vous répéter, s’il vous plaît ?', 'Can you repeat, please? (also: Vous pouvez répéter… ?)'], ['Vous pouvez épeler « fromage » ?', 'Can you spell “fromage”?'], ['Comment on dit « work » en français ?', 'How do you say “work” in French?'], ['Qu’est-ce que ça veut dire « voiture » ?', 'What does “voiture” mean?'], ['Que signifie « voiture » ?', 'Same question, more formal'], ['« Voiture » veut dire « car ».', '“Voiture” means “car”.'], ['…, c’est-à-dire…', '…, that is to say…'], ['Désolé(e) pour le retard.', 'Sorry I’m late. (désolée if you are a woman)'], ['Un moment, s’il vous plaît.', 'One moment, please.'], ['Je suis d’accord. / Je ne suis pas d’accord.', 'I agree. / I disagree.'], ['C’est la réponse numéro huit.', 'It’s answer number eight.']] },
+      { heading: 'What the TEACHER says', rows: [['Écoutez le document audio !', 'Listen to the recording!'], ['Lisez le texte numéro 9 !', 'Read text number 9!'], ['Répétez la phrase !', 'Repeat the sentence!'], ['Écrivez !', 'Write!'], ['Répondez aux questions.', 'Answer the questions.'], ['Ouvrez le livre, page 12.', 'Open the book at page 12.'], ['Complétez / Cochez / Reliez / Entourez', 'Complete / Tick / Match / Circle'], ['Épelez / Associez / Choisissez', 'Spell / Match up / Choose']], tip: 'Instruction words end in -ez. Know them and you will never answer the wrong task in the exam.' },
+    ],
+    cards: [['Écoutez', 'Listen'], ['Lisez', 'Read'], ['Écrivez', 'Write'], ['Répétez', 'Repeat'], ['Répondez', 'Answer'], ['Ouvrez', 'Open'], ['Cochez', 'Tick'], ['Reliez', 'Join / match'], ['Entourez', 'Circle'], ['Je ne comprends pas', 'I don’t understand'], ['Je suis d’accord', 'I agree']],
+    questions: [
+      mc('You didn’t hear the teacher. You say:', ['Pouvez-vous répéter, s’il vous plaît ?', 'Je suis d’accord.', 'Désolé pour le retard.']),
+      mc('You arrive late. You say:', ['Désolé pour le retard.', 'Un moment, s’il vous plaît.', 'J’ai compris !']),
+      mc('“Cochez la bonne réponse” means:', ['Tick the right answer', 'Circle the right answer', 'Copy the right answer']),
+      type('Complete: Je ne ___ pas. (I don’t understand)', 'comprends'),
+      type('Complete: Comment on ___ « work » en français ?', 'dit'),
+      type('Complete: Qu’est-ce que ça veut ___ « voiture » ?', 'dire'),
+      type('Complete: ___ aux questions. (Answer)', 'Répondez'),
+      order('Say: “Can you spell fromage?”', 'Vous pouvez épeler fromage ?'),
+    ],
+  },
+  {
+    id: 'alphabet', emoji: '🔤', title: 'Alphabet and spelling', hook: 'Spell your name like a secret agent.', minutes: 15,
+    lessons: [
+      { heading: 'How each letter SOUNDS', rows: [['A B C D', 'a · bé · cé · dé'], ['E F G H', 'e (like “uh”) · effe · gé (“zhé”) · ache'], ['I J K L', 'i (“ee”) · ji (“zhee”) · ka · elle'], ['M N O P', 'emme · enne · o · pé'], ['Q R S T', 'ku · erre · esse · té'], ['U V W X', 'u (say “ee” with round lips) · vé · double vé · ixe'], ['Y Z', 'i grec · zède']], tip: 'The big traps: G = “zhé” but J = “zhee”. E = “uh” but I = “ee”. B = “bé” but V = “vé”.' },
+      { heading: 'Extra signs you must name', rows: [['é', 'e accent aigu'], ['è', 'e accent grave'], ['ê', 'e accent circonflexe'], ['ë', 'e tréma'], ['ç', 'c cédille'], ['ll', 'deux l'], ['-', 'trait d’union'], ['’', 'apostrophe']], tip: 'Asked to spell? Practise your own first name, family name and city out loud tonight.' },
+      { heading: 'Practise spelling these aloud', rows: [['âge, élève, hôtel, maïs, mégot', 'age, pupil, hotel, sweetcorn, cigarette butt'], ['nuage, maison, prison, timbre, dessin', 'cloud, house, prison, stamp, drawing'], ['aéroport, hélicoptère, atmosphère, zoom', 'airport, helicopter, atmosphere, zoom'], ['kiwi, xylophone, vaccin, déodorant', 'kiwi, xylophone, vaccine, deodorant'], ['bijouterie, anonyme, s’appeler, Georges', 'jeweller’s, anonymous, to be called, Georges']], tip: 'Game: say “A comme avion, B comme banane…” through the whole alphabet.' },
+    ],
+    cards: [['G', 'gé'], ['J', 'ji'], ['H', 'ache'], ['W', 'double vé'], ['Y', 'i grec'], ['Q', 'ku'], ['R', 'erre'], ['Z', 'zède'], ['é', 'accent aigu'], ['è', 'accent grave'], ['ç', 'c cédille'], ['ê', 'accent circonflexe']],
+    questions: [
+      mc('Which letter is pronounced “ji”?', ['J', 'G', 'I']),
+      mc('Which letter is pronounced “ache”?', ['H', 'A', 'X']),
+      type('Write the word spelled: ka – i – double vé – i', 'kiwi'),
+      type('Write the word: emme – a – i – esse – o – enne', 'maison'),
+      type('Write the word: ache – o accent circonflexe – té – e – elle', 'hôtel'),
+      type('Write the word: e accent aigu – elle – e accent grave – vé – e', 'élève'),
+      type('Write the word: effe – erre – a – enne – c cédille – a – i – esse', 'français'),
+      type('Write the word: enne – u – a – gé – e', 'nuage'),
+      type('Complete the word: LA FRAN__E (one letter)', 'c'),
+      type('Complete the word: LE __EEK-END (one letter)', 'w'),
+    ],
+  },
+  {
+    id: 'nombres', emoji: '🔢', title: 'Numbers, age, dates, floors', hook: 'French does maths to say 99. Enjoy.', minutes: 15,
+    lessons: [
+      { heading: '0 to 20', rows: [['0–6', 'zéro, un, deux, trois, quatre, cinq, six'], ['7–12', 'sept, huit, neuf, dix, onze, douze'], ['13–16', 'treize, quatorze, quinze, seize'], ['17–20', 'dix-sept, dix-huit, dix-neuf, vingt']] },
+      { heading: 'Tens and the maths part', rows: [['30 40 50 60', 'trente, quarante, cinquante, soixante'], ['21, 31…', 'vingt et un, trente et un'], ['70, 71, 75', 'soixante-dix, soixante et onze, soixante-quinze'], ['80, 81', 'quatre-vingts, quatre-vingt-un'], ['90, 99', 'quatre-vingt-dix, quatre-vingt-dix-neuf'], ['100', 'cent']], tip: '70 = 60+10. 80 = 4×20. 90 = 4×20+10.' },
+      { heading: 'Age, birthday, floors', rows: [['J’ai 24 ans.', 'I am 24. French HAS years, so never “je suis 24”.'], ['Tu as quel âge ?', 'How old are you?'], ['Mon anniversaire, c’est le 3 mai.', 'My birthday is 3 May.'], ['Months', 'janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre'], ['au premier / deuxième / troisième étage', 'on the first / second / third floor']] },
+    ],
+    cards: [['seize', '16'], ['soixante-quinze', '75'], ['quatre-vingts', '80'], ['quatre-vingt-dix', '90'], ['trente-six', '36'], ['quarante-deux', '42'], ['soixante-cinq', '65'], ['juin', 'June'], ['juillet', 'July'], ['août', 'August'], ['le troisième étage', 'the third floor']],
+    questions: [
+      mc('“I am 20 years old.”', ['J’ai vingt ans.', 'Je suis vingt ans.', 'J’ai vingt années vieux.']),
+      type('Write in French: 15', 'quinze'),
+      type('Write in French: 71', ['soixante et onze']),
+      type('Write in French: 80', 'quatre-vingts'),
+      type('Write in French: 45', 'quarante-cinq'),
+      mc('“Mon anniversaire, c’est le 14 juillet.” The month is:', ['July', 'June', 'January']),
+    ],
+  },
+  {
+    id: 'moi', emoji: '🙋', title: 'Introduce yourself', hook: 'The question most likely to come up. Make it automatic.', minutes: 20,
+    lessons: [
+      { heading: 'Your 9-line script', rows: [['Je m’appelle…', 'name'], ['Je suis pakistanais / pakistanaise.', 'nationality'], ['J’habite à…', 'city'], ['J’ai … ans.', 'age'], ['Je parle… Je ne parle pas…', 'languages'], ['Je suis étudiant / étudiante.', 'job (no “un” or “une”!)'], ['Je suis célibataire / marié(e).', 'single / married'], ['J’aime… J’adore… Je déteste…', 'tastes'], ['J’ai un frère et une sœur. / Je suis fils unique / fille unique.', 'family']] },
+      { heading: 'Jobs: masculine / feminine', rows: [['étudiant / étudiante', 'student'], ['chercheur / chercheuse', 'researcher'], ['policier / policière', 'police officer'], ['chanteur / chanteuse', 'singer'], ['danseur / danseuse', 'dancer'], ['professeur / professeure', 'teacher'], ['ingénieur / ingénieure', 'engineer'], ['médecin, dentiste, comptable, architecte', 'doctor, dentist, accountant, architect (same form)'], ['retraité / retraitée', 'retired'], ['demandeur / demandeuse d’emploi', 'job seeker'], ['Je travaille dans une banque. J’étudie la psychologie.', 'I work in a bank. I study psychology.']], tip: 'Il est architecte. Elle est médecin. No article before a job.' },
+      { heading: 'Greetings', rows: [['Bonjour / Bonsoir / Salut', 'Hello / Good evening / Hi'], ['Ça va ?', 'How are you?'], ['Au revoir', 'Goodbye'], ['Enchanté(e)', 'Nice to meet you']] },
+    ],
+    cards: [['célibataire', 'single'], ['marié(e)', 'married'], ['comptable', 'accountant'], ['chercheuse', 'researcher (f.)'], ['policière', 'police officer (f.)'], ['retraité', 'retired'], ['demandeur d’emploi', 'job seeker'], ['fils unique', 'only son'], ['J’étudie', 'I study'], ['Je travaille', 'I work']],
+    questions: [
+      mc('Correct sentence:', ['Je suis étudiant.', 'Je suis un étudiant.', 'J’ai étudiant.']),
+      mc('Feminine of “chercheur”:', ['chercheuse', 'chercheure', 'chercheurse']),
+      mc('Feminine of “policier”:', ['policière', 'policiere', 'policieuse']),
+      type('Complete: Je ___ appelle Sam. (two characters + apostrophe)', ['m’', 'm']),
+      type('Complete: J’___ à Lille. (live)', 'habite'),
+      type('Complete: J’___ 22 ans.', 'ai'),
+      type('Complete: Je ___ anglais et un peu français. (speak)', 'parle'),
+      order('Say: “I work in a bank.”', 'Je travaille dans une banque.'),
+    ],
+  },
+  {
+    id: 'verbes', emoji: '⚙️', title: 'The verbs: être, avoir, -ER', hook: 'Three patterns unlock almost every sentence you studied.', minutes: 25,
+    lessons: [
+      { heading: 'ÊTRE (to be)', rows: [['je suis', 'I am'], ['tu es', 'you are'], ['il / elle / on est', 'he / she / one is'], ['nous sommes', 'we are'], ['vous êtes', 'you are'], ['ils / elles sont', 'they are']] },
+      { heading: 'AVOIR (to have)', rows: [['j’ai', 'I have'], ['tu as', 'you have'], ['il / elle / on a', 'he / she has'], ['nous avons', 'we have'], ['vous avez', 'you have'], ['ils / elles ont', 'they have']], tip: 'ils ONT = they have. ils SONT = they are. The exam loves this trap.' },
+      { heading: '-ER verbs: HABITER', rows: [['j’habite', '-e'], ['tu habites', '-es'], ['il / elle habite', '-e'], ['nous habitons', '-ons'], ['vous habitez', '-ez'], ['ils / elles habitent', '-ent (silent!)']], tip: 'Same endings for parler, aimer, adorer, détester, étudier, travailler, jouer, chanter, chercher, penser, manger*, préparer. (*nous mangeons)' },
+      { heading: 'S’APPELER (note the double l)', rows: [['je m’appelle', 'll'], ['tu t’appelles', 'll'], ['il / elle s’appelle', 'll'], ['nous nous appelons', 'one l'], ['vous vous appelez', 'one l'], ['ils / elles s’appellent', 'll']] },
+      { heading: 'Two more you met', rows: [['je vais au travail en voiture', 'aller: I go to work by car'], ['faire', 'to do / make: J’aime faire du sport.']] },
+    ],
+    cards: [['nous sommes', 'we are'], ['ils sont', 'they are'], ['ils ont', 'they have'], ['vous avez', 'you (pl.) have'], ['vous êtes', 'you (pl.) are'], ['détester', 'to hate'], ['chercher', 'to look for'], ['jouer', 'to play'], ['penser', 'to think'], ['je vais', 'I go']],
+    questions: [
+      type('être: Nous ___ à l’école.', 'sommes'),
+      type('être: Vous ___ français ?', 'êtes'),
+      type('être: Omar et Nils ___ suisses.', 'sont'),
+      type('avoir: Mes voisins ___ 70 ans.', 'ont'),
+      type('avoir: Nous ___ deux enfants.', 'avons'),
+      type('avoir: Tu ___ quel âge ?', 'as'),
+      type('avoir: Marc ___ 38 ans.', 'a'),
+      type('habiter: Nous ___ à Roubaix.', 'habitons'),
+      type('parler: Vous ___ espagnol ?', 'parlez'),
+      type('jouer: Ils ___ du piano.', 'jouent'),
+      type('aimer: Tu ___ le café ?', 'aimes'),
+      type('s’appeler: Elles s’___ Zoé et Inès.', 'appellent'),
+      type('s’appeler: Nous nous ___ Lina et Marc.', 'appelons'),
+    ],
+  },
+];
