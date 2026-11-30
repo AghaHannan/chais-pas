@@ -46,6 +46,8 @@ export const stationsPart1: Station[] = [
     lessons: [
       { heading: '0 to 20', rows: [['0–6', 'zéro, un, deux, trois, quatre, cinq, six'], ['7–12', 'sept, huit, neuf, dix, onze, douze'], ['13–16', 'treize, quatorze, quinze, seize'], ['17–20', 'dix-sept, dix-huit, dix-neuf, vingt']] },
       { heading: 'Tens and the maths part', rows: [['30 40 50 60', 'trente, quarante, cinquante, soixante'], ['21, 31…', 'vingt et un, trente et un'], ['70, 71, 75', 'soixante-dix, soixante et onze, soixante-quinze'], ['80, 81', 'quatre-vingts, quatre-vingt-un'], ['90, 99', 'quatre-vingt-dix, quatre-vingt-dix-neuf'], ['100', 'cent']], tip: '70 = 60+10. 80 = 4×20. 90 = 4×20+10.' },
+      { heading: '31 to 99, line by line', rows: [['31, 34, 35', 'trente et un, trente-quatre, trente-cinq'], ['41, 46', 'quarante et un, quarante-six'], ['51, 61, 63', 'cinquante et un, soixante et un, soixante-trois'], ['73, 74, 79', 'soixante-treize, soixante-quatorze, soixante-dix-neuf'], ['82, 88', 'quatre-vingt-deux, quatre-vingt-huit'], ['91, 96, 99', 'quatre-vingt-onze, quatre-vingt-seize, quatre-vingt-dix-neuf']], tip: 'Write the hyphens. Only “quatre-vingts” (80 exactly) takes an s.' },
+      { heading: 'Guess the price (Le juste prix)', rows: [['plus !', 'higher'], ['moins !', 'lower'], ['C’est gagné !', 'you got it']] },
       { heading: 'Age, birthday, floors', rows: [['J’ai 24 ans.', 'I am 24. French HAS years, so never “je suis 24”.'], ['Tu as quel âge ?', 'How old are you?'], ['Mon anniversaire, c’est le 3 mai.', 'My birthday is 3 May.'], ['Months', 'janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre'], ['au premier / deuxième / troisième étage', 'on the first / second / third floor']] },
     ],
     cards: [['seize', '16'], ['soixante-quinze', '75'], ['quatre-vingts', '80'], ['quatre-vingt-dix', '90'], ['trente-six', '36'], ['quarante-deux', '42'], ['soixante-cinq', '65'], ['juin', 'June'], ['juillet', 'July'], ['août', 'August'], ['le troisième étage', 'the third floor']],
@@ -56,6 +58,12 @@ export const stationsPart1: Station[] = [
       type('Write in French: 80', 'quatre-vingts'),
       type('Write in French: 45', 'quarante-cinq'),
       mc('“Mon anniversaire, c’est le 14 juillet.” The month is:', ['July', 'June', 'January']),
+      type('Write in French: 25', 'vingt-cinq'),
+      type('Write in French: 46', 'quarante-six'),
+      type('Write in French: 79', 'soixante-dix-neuf'),
+      type('Write in French: 96', 'quatre-vingt-seize'),
+      mc('Which is bigger?', ['vingt-cinq', 'seize', 'douze']),
+      mc('The number is 50. Someone says 62. You answer:', ['Moins !', 'Plus !', 'C’est gagné !']),
     ],
   },
   {

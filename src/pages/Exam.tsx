@@ -6,6 +6,8 @@ import { shuffle } from '../lib/exam';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { Flashcards, MatchPairs, NumberDrill, Quiz } from '../components/exam/Games';
 import QuestionCard from '../components/exam/QuestionCard';
+import Dictation from '../components/exam/Dictation';
+import Writing from '../components/exam/Writing';
 import MyIntro from '../components/exam/MyIntro';
 
 type Stars = Record<string, number>;
@@ -41,7 +43,9 @@ function StationView({ station, onStars }: { station: Station; onStars: (n: numb
               {lesson.tip && <p className="rounded-lg border-l-4 border-terra bg-paper p-3 text-sm font-semibold">💡 {lesson.tip}</p>}
             </section>
           ))}
-          {station.id === 'moi' && <MyIntro />}
+          {(station.id === 'moi' || station.id === 'oral') && <MyIntro />}
+          {station.id === 'ecrit' && <Writing />}
+          {['ecoute', 'nombres', 'identite', 'alphabet', 'date'].includes(station.id) && <Dictation />}
           <button type="button" className="btn-primary w-full" onClick={() => { setMode('quiz'); window.scrollTo(0, 0); }}>I’m ready: quiz me 🎯</button>
         </>
       )}
@@ -114,12 +118,13 @@ export default function Exam({ param }: { param?: string }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <h1 className="text-3xl font-semibold">A1.1 exam camp</h1>
-      <p>Ten stations, then a boss fight. For each: read <strong>Learn</strong>, then beat the <strong>Quiz</strong>. Flashcards and Match are for the words that won’t stick. About {Math.round(minutes / 60)} hours in total.</p>
+      <p>{STATIONS.length} stations, then a boss fight. The first three are the three parts of your exam. For each: read <strong>Learn</strong>, then beat the <strong>Quiz</strong>. Flashcards and Match are for the words that won’t stick. About {Math.round(minutes / 60)} hours in total.</p>
       <div className="flex items-center gap-3 font-semibold">
         <progress className="h-3 flex-1 accent-terra" max={STATIONS.length * 3} value={earned} aria-label="Stars earned" />
         ⭐ {earned} / {STATIONS.length * 3}
       </div>
-      <p className="card text-sm"><strong>Short on time?</strong> Do 4 (introduce yourself), 5 (verbs), 9 (questions) and 10 (family) first, then the others.</p>
+      <p className="card text-sm"><strong>Short on time?</strong> Do 1 to 3 first. Then asking questions, family and the verbs.
+        {' '}<a className="font-semibold text-cobalt underline" href="https://wordwall.net/fr/resource/124945677" target="_blank" rel="noreferrer">Name-spelling activity (Wordwall)</a></p>
       <ol className="space-y-3">
         {STATIONS.map((s, i) => (
           <li key={s.id}>

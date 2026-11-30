@@ -1,8 +1,10 @@
 import type { Station } from './examTypes';
+import { focusStations } from './examFocus';
 import { stationsPart1 } from './examStations1';
 import { stationsPart2 } from './examStations2';
+import { stationsPart3 } from './examStations3';
 
-export const STATIONS: Station[] = [...stationsPart1, ...stationsPart2];
+export const STATIONS: Station[] = [...focusStations, ...stationsPart1, ...stationsPart2, ...stationsPart3];
 
 /** Original reading texts in the style of a "Vrai / Faux / On ne sait pas" exercise. */
 export const READING = {
