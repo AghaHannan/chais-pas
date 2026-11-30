@@ -20,7 +20,7 @@ export default function Header({ tab, savedCount, onLang }: Props) {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 px-4 py-2">
-        <a href="#/parcours" className="font-serif text-xl font-bold text-cobalt">L’Atelier<span className="text-terra">.</span></a>
+        <a href="#/parcours" className="font-serif text-xl font-bold text-cobalt">Chais pas<span className="text-terra">.</span></a>
         <div role="group" aria-label={t('language')} className="flex overflow-hidden rounded-lg border border-cobalt sm:order-3">
           {(['fr', 'en'] as const).map((code) => (
             <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => onLang(code)} className={`min-h-[40px] px-3 text-sm font-semibold ${lang === code ? 'bg-cobalt text-white' : 'text-cobalt'}`}>

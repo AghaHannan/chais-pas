@@ -1,4 +1,4 @@
-# L'Atelier : français de France (CECRL A1 à B2)
+# Chais pas : français de France (CECRL A1 à B2)
 
 Static React + TypeScript app. No server, no API keys.
 
